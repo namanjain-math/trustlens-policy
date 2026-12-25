@@ -1,0 +1,32 @@
+.stApp {background:#f5f7f8;color:#162e43}
+[data-testid="stHeader"] {background:transparent}
+[data-testid="stMainBlockContainer"] {max-width:1260px;padding:3rem 4% 4rem}
+[data-testid="stSidebar"] {background:#fff;border-right:1px solid #dee5ea}
+[data-testid="stSidebarUserContent"]{padding-top:1.65rem}
+[data-testid="stSidebar"] button[kind] {justify-content:flex-start;padding:.55rem 1rem;border:0;border-radius:9px;color:#41566b;background:#fff}
+[data-testid="stSidebar"] button[kind]:hover {background:#f1f7f6}
+[data-testid="stSidebar"] button[kind="primary"] {color:#096354;background:#dff4ed;font-weight:bold}
+[data-testid="stSidebar"] hr{margin:1rem 0}
+.brand {font-size:25px;display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-1px;color:#192f42}
+.menu-title,.overline,.meta {font-weight:700;font-size:11px;letter-spacing:1.75px;color:#097569;text-transform:uppercase}
+.menu-title {margin:36px 0 0;color:#687b8b}
+h1 {margin:0!important;font-size:clamp(30px,3vw,40px)!important;letter-spacing:-1.3px;padding:.32rem 0 .25rem!important;color:#142c41!important}
+.intro {color:#576a79;font-size:16px;margin:0 0 16px}
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stMetric"]{background:white}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius:16px!important;border-color:#dee6e9!important}
+.section-title {font-weight:680;font-size:18px;letter-spacing:-.35px;line-height:1.3;margin:4px 0}
+.verdict,.evidence {background:#fff;border:1px solid #dfe6ea;border-radius:14px;padding:19px 23px;overflow-wrap:anywhere}
+.verdict {border-left:5px solid}
+.big {font-size:30px;letter-spacing:-1px;line-height:1.25;font-weight:750;margin-top:5px}
+.meta {color:#697d8a}
+.claim {margin-top:9px;font-size:16px;line-height:1.45}
+.detail {font-size:13px;color:#5b7080;margin-top:6px;overflow-wrap:anywhere}
+.filename {font-size:15px;overflow-wrap:anywhere}
+.row {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;overflow-wrap:anywhere}
+.tag {border-radius:16px;padding:4px 11px;font-size:12px;font-weight:bold}
+.excerpt {font-size:16px;line-height:1.55;margin-top:12px;background:#f3f6f8;border-radius:6px;padding:.6rem .85rem;overflow-wrap:anywhere}
+mark {background:#ffebae;color:#4a3712;border-radius:3px;padding:0 3px}
+.notice {background:#fff3dd;color:#754a16;padding:12px 18px;border-radius:9px;font-size:14px;line-height:1.5}
+.connection {color:#077363;font-size:14px;font-weight:600}
+@media(max-width:700px){[data-testid="stMainBlockContainer"]{padding-top:4rem}.evidence,.verdict{padding:14px}}
+.brand::before {content:"✓";background:#087565;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:21px}
