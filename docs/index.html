@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustLens · Policy lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#163836;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main,header,footer{width:min(1120px,91%);margin:auto}header,nav,.brand,.row,footer,.heading{display:flex;align-items:center;justify-content:space-between}
+header{height:82px;border-bottom:1px solid #ccd9d2}.brand{font-size:23px;font-weight:730;letter-spacing:-1px;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible{outline:3px solid #1777ad;outline-offset:3px}
+nav{gap:20px;height:100%}nav button{height:100%;border-bottom:3px solid transparent;font-size:15px;font-weight:600;color:#49635e;padding:4px 4px 0}
+nav button[aria-pressed=true]{color:#016858;border-color:#016858}
+.heading{padding:38px 0 32px;gap:24px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(36px,4.1vw,60px);margin:10px 0 12px}h2{font-size:clamp(32px,3.2vw,46px);margin:8px 0 10px;color:var(--ink)}
+small,.tag{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#176a5e;text-transform:uppercase}
+p,footer{color:#4c6560}.workspace{display:grid;grid-template-columns:37fr 63fr;gap:24px;align-items:start}
+article,aside{background:white;border:1px solid #d7dfda;border-radius:18px;box-shadow:0 4px 10px #213c3410;overflow:hidden}
+aside{padding:24px}h3{font-size:17px;letter-spacing:-.02em;margin:0 0 14px}h3 span{color:#087666;font:600 13px monospace;margin-right:10px}
+.choices{display:grid;gap:6px}.choices button{display:flex;align-items:center;text-align:left;border-radius:10px;font-size:15px;padding:10px 12px;border:1px solid #dce5df;gap:10px}
+.choices button:before{content:'';height:14px;width:14px;border:1px solid #9bafa8;border-radius:50%;flex-shrink:0;background:white}
+.choices button[aria-pressed=true]{color:#06584a;font-weight:600;border-color:#0c8170;background:#e5f6ee}
+.choices button[aria-pressed=true]:before{box-shadow:inset 0 0 0 3px white;background:#087463;border-color:#087463}
+.choices button:hover,.dates button:hover{border-color:#0d8070}
+.dates{display:flex;gap:6px}.dates button{flex:1;border:1px solid #d9e1dc;border-radius:10px;padding:7px;font-size:13px}
+.dates b{display:block;font-size:17px}.dates button[aria-pressed=true]{background:#095e52;border-color:#095e52;color:white}
+hr{border:none;border-top:1px solid #dce5df;margin:22px 0}
+.hero{padding:26px 30px;background:var(--bg);border-bottom:1px solid #16383614}.hero small{color:var(--ink)}.hero p{color:#334c44}
+blockquote{padding:0;margin:8px 0;font:21px/1.4 Georgia,serif}mark{background:#fce4a2;color:#312e14;border-radius:4px;padding:1px 3px}
+.evidence{padding:24px 30px}.edition{padding:15px 0;border-top:1px solid #e1e7e4}.edition:last-child{padding-bottom:0}
+.row{gap:8px;flex-wrap:wrap;font-size:14px}.row b{font-size:15px}.source{font-size:13px;color:#61736c}
+.pill{font-size:12px;font-weight:650;color:#086456;background:#def3ea;border-radius:6px;padding:3px 9px}.conflict{color:#913c39;background:#fbe6e5}
+footer{font-size:13px;margin:30px auto;padding:18px 0;border-top:1px solid #d5dfd8;gap:12px;flex-wrap:wrap}
+#results article{padding:24px}#results img{width:100%;display:block}#results h3{margin:20px 0 4px}
+#results p{max-width:84ch}.chart{overflow:auto}
+@media(max-width:800px){.heading svg{display:none}.workspace{grid-template-columns:1fr}.heading{padding:26px 0}aside,.evidence,.hero,#results article{padding:20px}.brand{font-size:19px;gap:6px}.brand svg{width:28px}nav{gap:8px}nav button{font-size:13px}header{height:66px}#results img{min-width:710px}}
+@media(max-width:370px){header{flex-wrap:wrap;height:auto;padding-top:10px}nav{height:40px}}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><circle cx="17.5" cy="17.5" r="16" fill="#086959"/><path d="M10 18l5 5 10-11" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/><path d="M29 29l8 8" stroke="#086959" stroke-width="5" stroke-linecap="round"/></svg>TrustLens</div>
+<nav aria-label="Views"><button aria-pressed="true">Policy check</button><button aria-pressed="false">Benchmarks</button></nav>
+</header>
+<main>
+<section id="lab">
+<div class="heading"><div><small>Fictional internship policy &nbsp; / &nbsp; Rules</small>
+<h1>Was the claim true then?</h1><p>Pick a claim and change the date to see which policy applies.</p></div>
+<svg width="244" height="120" viewBox="0 0 244 120" aria-hidden="true">
+<g transform="rotate(-10 76 60)"><rect x="38" y="10" width="80" height="94" rx="6" fill="#e1e8dd" stroke="#73958c"/><text x="50" y="35" fill="#28584c" font-family="Georgia" font-size="18">2024</text><path stroke="#85a59b" stroke-width="3" d="M50 49h54m-54 11h42m-42 11h49m-49 11h28"/></g>
+<g transform="rotate(7 139 63)"><rect x="93" y="8" width="84" height="102" rx="6" fill="#fff" stroke="#73958c"/><text x="105" y="35" fill="#085b4e" font-family="Georgia" font-size="19">2026</text><path stroke="#9bbcb1" stroke-width="3" d="M105 48h60m-60 11h46m-46 11h55m-55 11h32"/><path stroke="#fac453" stroke-width="7" d="M105 70h48"/></g>
+<circle cx="166" cy="66" r="27" fill="#fff" fill-opacity=".45" stroke="#076b59" stroke-width="6"/><path d="M186 86l25 25" stroke="#076b59" stroke-width="11" stroke-linecap="round"/><path d="M151 66l10 9 19-21" fill="none" stroke="#076b59" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="workspace">
+<aside>
+<h3 id="choose"><span>01</span>Choose a claim</h3>
+<div class="choices" role="group" aria-labelledby="choose"></div>
+<hr>
+<h3 id="date"><span>02</span>Check as of</h3>
+<div class="dates" role="group" aria-labelledby="date">
+<button>31 Dec <b>2023</b></button><button>31 Dec <b>2025</b></button><button>01 Jan <b>2026</b></button>
+</div>
+</aside>
+<article aria-live="polite" aria-atomic="true" id="report"></article>
+</div>
+</section>
+<section id="results" hidden>
+<div class="heading"><div><small>Benchmark &nbsp; / &nbsp; 24 labelled cases</small><h1>Which strategy worked best?</h1><p>Selective and normalised Hybrid agreed on all 24 cases. Both got 20 right. Selective scored 59% fewer passage–claim pairs.</p></div></div>
+<article><div class="chart"><img src="benchmark.svg" alt="Rules got 16 correct, normalised Rules and Hybrid each got 19, normalised Hybrid and Selective each got 20."></div>
+<h3>What did Selective skip?</h3><p>When the rules can decide, Selective skips natural language inference (NLI). That saved 23 comparisons, but four reports lost model disagreement warnings. Equal verdicts can hide a difference in what a reviewer sees.</p>
+<h3>Why check more than accuracy?</h3><p>Macro F1 gives each verdict equal weight. Normalised Rules led on this measure, even though it got one fewer case right. These small, fictional examples cannot establish accuracy on other policy families.</p></article>
+</section>
+</main>
+<footer><span>Precomputed Rules examples · <a href="https://github.com/namanjain-math/trustlens-policy" style="color:inherit">View source on GitHub</a></span><span>Two fictional editions · No uploads or saved history</span></footer>
+<script>
+const claims=["Interns receive a monthly stipend of INR 20,000.", "Interns receive a monthly stipend of INR 25,000.", "The monthly stipend is INR 35,000.", "The internship lasts 6 months.", "Interns receive free accommodation.", "Interns receive a monthly stipend of INR 25,000."];
+const reports=[
+ [
+  [
+   "Insufficient evidence",
+   []
+  ],
+  [
+   "Supported",
+   [
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "entailment"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Outdated",
+   [
+    [
+     "policy_2026.pdf",
+     "2026-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 25,000.",
+       "contradiction"
+      ]
+     ]
+    ],
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "entailment"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Insufficient evidence",
+   []
+  ],
+  [
+   "Contradicted",
+   [
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Supported",
+   [
+    [
+     "policy_2026.pdf",
+     "2026-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 25,000.",
+       "entailment"
+      ]
+     ]
+    ],
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Insufficient evidence",
+   []
+  ],
+  [
+   "Contradicted",
+   [
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Contradicted",
+   [
+    [
+     "policy_2026.pdf",
+     "2026-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 25,000.",
+       "contradiction"
+      ]
+     ]
+    ],
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Insufficient evidence",
+   []
+  ],
+  [
+   "Supported",
+   [
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "The internship lasts six months.",
+       "entailment"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Supported",
+   [
+    [
+     "policy_2026.pdf",
+     "2026-01-01",
+     [
+      [
+       1,
+       "The internship lasts six months.",
+       "entailment"
+      ]
+     ]
+    ],
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "The internship lasts six months.",
+       "entailment"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Insufficient evidence",
+   []
+  ],
+  [
+   "Insufficient evidence",
+   [
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     []
+    ]
+   ]
+  ],
+  [
+   "Insufficient evidence",
+   [
+    [
+     "policy_2026.pdf",
+     "2026-01-01",
+     []
+    ],
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     []
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Insufficient evidence",
+   []
+  ],
+  [
+   "Contradicted",
+   [
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Review required",
+   [
+    [
+     "policy_2026.pdf",
+     "2026-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 25,000.",
+       "entailment"
+      ],
+      [
+       3,
+       "The monthly stipend is INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ],
+    [
+     "policy_2024.pdf",
+     "2024-01-01",
+     [
+      [
+       1,
+       "Interns receive a monthly stipend of INR 20,000.",
+       "contradiction"
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+];
+const names=['Monthly stipend of ₹20,000','Monthly stipend of ₹25,000','Monthly stipend of ₹35,000','Six-month internship','Free accommodation','₹25,000 with conflicting records'];
+const explanations={
+'Supported':['The active policy confirms the claim.','#075c4c','#e3f4ed'],
+'Outdated':['The earlier policy paid ₹20,000 a month. From 1 January 2026, the amount rose to ₹25,000.','#8c4b08','#fff2d6'],
+'Contradicted':['The active policy gives a different amount. No eligible edition supports this claim.','#9a3331','#ffebe8'],
+'Review required':['The active edition gives two amounts. This test adds a fictional third page to simulate a conflict.','#5d4294','#f0eafa'],
+'Insufficient evidence':['The rules cannot check accommodation. Neither sample policy specifies this benefit.','#445466','#edf0f5']};
+let c=0,d=2;
+const q=s=>document.querySelector(s), buttons=s=>[...document.querySelectorAll(s+' button')];
+function select(s,i){buttons(s).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))}
+function draw(){
+ select('.choices',c);select('.dates',d);
+ const [verdict,editions]=reports[c][d];
+ const [reason,ink,bg]=explanations[verdict];
+ let html='<div class="hero" style="--ink:'+ink+';--bg:'+bg+'"><small>Provisional verdict · '+buttons('.dates')[d].textContent+'</small><h2>'+verdict+'</h2><p>'+(!editions.length?'The earliest policy starts on 1 January 2024. No edition applies yet.':reason)+'</p></div>';
+ html+='<div class="evidence"><h3>'+claims[c]+'</h3>';
+ for (const [idx,[file,day,quotes]] of editions.entries()){
+  html+='<div class="edition"><div class="row"><b>'+file+'</b><span class="source">'+(idx?'Earlier':'Active')+' from '+day+'</span></div>';
+  if(!quotes.length)html+='<p>No comparable field in this edition.</p>';
+  for (const [page,text,label] of quotes){
+   const match=label==='entailment';
+   html+='<blockquote>“'+text.replace(/INR [\d,]+|six months/g,'<mark>$&</mark>')+'”</blockquote><div class="row"><span class="source">Page '+page+(page===3?' · Simulated conflict':'')+'</span><span class="pill '+(match?'':'conflict')+'">'+(match?'Supports':'Conflicts')+'</span></div>';
+  }
+  html+='</div>';
+ }
+ if(!editions.length)html+='<p>Choose 31 Dec 2025 to see the first eligible edition.</p>';
+ q('#report').innerHTML=html+'</div>';
+}
+names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{c=i;draw()};q('.choices').append(b)});
+buttons('.dates').forEach((b,i)=>b.onclick=()=>{d=i;draw()});
+buttons('nav').forEach((b,i)=>b.onclick=()=>{select('nav',i);q('#lab').hidden=i===1;q('#results').hidden=i===0});
+draw();
+</script>
+</html>
