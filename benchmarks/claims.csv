@@ -1,0 +1,37 @@
+id,split,fixture,category,as_of,claim,expected,reason
+D01,dev,demo,boundary,2025-12-31,"Interns receive a monthly stipend of INR 20,000.",Supported,The 2024 policy still applies on this date.
+D02,dev,demo,boundary,2026-01-01,"Interns receive a monthly stipend of INR 20,000.",Outdated,The 2026 policy replaces INR 20000 with INR 25000.
+D03,dev,demo,amount,2026-01-01,"The monthly stipend is INR 35,000.",Contradicted,Both editions specify a different amount.
+D04,dev,demo,missing,2026-01-01,Interns receive free accommodation.,Insufficient evidence,Neither edition addresses housing.
+D05,dev,demo,duration,2026-01-01,The internship lasts 6 months.,Supported,Page 1 specifies six months.
+D06,dev,demo,typo,2026-01-01,The internships lasts 6 months,Supported,Interpret this grammar error as referring to the single internship.
+D07,dev,demo,typo,2026-01-01,The internships lasts 12 months,Contradicted,The intended duration conflicts with six months in both editions.
+D08,dev,demo,duration,2026-01-01,The internship lasts 12 months.,Contradicted,No edition grants twelve months.
+D09,dev,demo,paraphrase,2026-02-01,The internship runs for six months.,Supported,This restates page 1.
+D10,dev,demo,mentoring,2026-01-01,Each intern meets a mentor every Friday.,Supported,Page 2 explicitly states this.
+D11,dev,demo,boundary,2023-12-31,"The monthly stipend is INR 20,000.",Insufficient evidence,Neither edition was effective yet.
+D12,dev,conflict,conflict,2026-01-01,"The monthly stipend is INR 25,000.",Review required,The synthetic active edition states both INR 25000 and INR 20000.
+T01,evaluation,demo,boundary,2024-01-01,"The monthly stipend is ₹20,000.",Supported,The first policy is effective on this day.
+T02,evaluation,demo,boundary,2025-09-30,"The monthly stipend is ₹25,000.",Contradicted,The active edition specifies INR 20000 and future editions are ineligible.
+T03,evaluation,demo,boundary,2024-01-01,The internship lasts six months.,Supported,Page 1 of the 2024 edition states six months.
+T04,evaluation,demo,boundary,2023-10-01,Each intern meets a mentor every Friday.,Insufficient evidence,No policy is effective yet.
+T05,evaluation,demo,amount,2026-06-01,"Interns receive INR 20,000 per month.",Outdated,Only the prior edition supports INR 20000.
+T06,evaluation,demo,amount,2026-01-01,The monthly stipend is Rs. 25000.,Supported,The active amount is INR 25000.
+T07,evaluation,demo,amount,2026-03-12,"The monthly stipend is INR 1,00,000.",Contradicted,Both editions state lower amounts.
+T08,evaluation,demo,amount,2026-01-02,Interns currently receive ₹20000 each month.,Outdated,The smaller amount applied until the end of 2025.
+T09,evaluation,demo,paraphrase,2026-02-01,"Interns are paid INR 20,000 a month.",Outdated,Monthly pay changed to INR 25000.
+T10,evaluation,demo,paraphrase,2026-02-01,"Interns are paid INR 25,000 a month.",Supported,This restates the active monthly amount.
+T11,evaluation,demo,typo,2025-04-10,The internships lasts six months.,Supported,The intended claim agrees with the 2024 duration.
+T12,evaluation,demo,typo,2026-01-10,The internships lasts 9 months.,Contradicted,The intended claim conflicts with six months.
+T13,evaluation,demo,paraphrase,2025-06-03,The internship runs for eight months.,Contradicted,Page 1 fixes the duration at six months.
+T14,evaluation,demo,duration,2026-05-15,The internship lasts 3 months.,Contradicted,Both editions state six months.
+T15,evaluation,demo,mentoring,2026-03-02,The mentor reviews the report before the closing presentation.,Supported,The final sentence on page 2 confirms this.
+T16,evaluation,demo,mentoring,2024-05-01,Interns submit a project report in the final week.,Supported,The second page specifies the final week.
+T17,evaluation,demo,mentoring,2026-01-01,Interns never meet a mentor.,Contradicted,Weekly Friday meetings rule this out.
+T18,evaluation,demo,missing,2025-02-01,Interns receive a free laptop.,Insufficient evidence,Equipment is not discussed.
+T19,evaluation,demo,missing,2026-02-01,Each intern gets 10 days of paid leave.,Insufficient evidence,The policy does not specify a leave allowance.
+T20,evaluation,demo,missing,2026-01-01,Interns work from home every Monday.,Insufficient evidence,The location of work is unspecified.
+T21,evaluation,demo,missing,2026-01-01,Interns receive free lunch on Fridays.,Insufficient evidence,A Friday meeting says nothing about meals.
+T22,evaluation,demo,amount,2026-03-01,The current monthly stipend is INR 20000.,Outdated,The 2024 amount has been superseded.
+T23,evaluation,conflict,conflict,2026-02-01,Interns receive INR 20000 per month.,Review required,The synthetic active edition gives inconsistent stipends.
+T24,evaluation,conflict,conflict,2026-05-10,"Interns receive a monthly stipend of INR 25,000.",Review required,The synthetic active edition both supports and contradicts this amount.
