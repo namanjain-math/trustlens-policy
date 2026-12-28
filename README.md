@@ -2,7 +2,11 @@
 
 **Was the ₹20,000 stipend ever correct?** TrustLens checks a claim against the policy in force on a chosen date. Each result shows the edition, page and quote behind the decision.
 
-[Try the interactive demo](https://namanjain-math.github.io/trustlens-policy/) · [Follow the Python walkthrough](notebooks/policy_changes.ipynb) · [Inspect the evaluation cases](benchmarks/claims.csv)
+[Live AI Application](https://trustlens-policy-ai.streamlit.app/) | [Rules-only application](https://trustlens-policy.streamlit.app/)
+
+Upload public or fictional PDFs and compare Rules, Selective and Hybrid. The first AI check may take a few seconds while the models load.
+
+[Interactive walkthrough](https://namanjain-math.github.io/trustlens-policy/) · [Follow the Python walkthrough](notebooks/policy_changes.ipynb) · [Inspect the evaluation cases](benchmarks/claims.csv)
 
 | Same claim, different date | Active edition | Evidence | Verdict |
 | --- | --- | --- | --- |
