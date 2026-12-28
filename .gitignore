@@ -15,3 +15,7 @@ __pycache__/
 *.sqlite*
 output/
 .DS_Store
+
+# Only the two fictional demo PDFs are public.
+!/docs/policies/policy_2024.pdf
+!/docs/policies/policy_2026.pdf

@@ -12,6 +12,16 @@
 
 The demo uses two fictional internship policies. Each edition fully replaces the preceding one for the same group. At ₹35,000 the verdict becomes **Contradicted**, because no eligible edition ever supported that amount. Two incompatible values in the active edition can trigger **Review required**.
 
+[Open the 2024 PDF](docs/policies/policy_2024.pdf) · [Open the 2026 PDF](docs/policies/policy_2026.pdf)
+
+Both PDFs have two pages. Page 1 covers pay and duration. Page 2 covers mentoring and assessment. The conflict example adds a simulated third page in memory. It is absent from both source files.
+
+## Try your own PDFs
+
+The [Streamlit upload app](streamlit_app.py) runs the Python verifier directly. From the root of the repository, after installing the dependencies below, run `python -m streamlit run streamlit_app.py` with your virtual environment active. It needs no separate API or database. Use **Upload PDFs**, choose one or two text PDFs and enter a distinct effective date for each. Try the sample PDFs above with 1 January 2024 and 1 January 2026.
+
+The app handles uploaded documents on the server. Use only public or fictional data. Reports stay in the current Streamlit session. Rules cover exact monthly INR stipends and internship durations. See [the deployment guide](DAY8.md) for optional model setup, limits and a test checklist.
+
 ## Try it locally
 
 The browser demo switches among 18 precomputed examples. You can also open `docs/index.html` directly. For new PDFs, custom claims, history and model inference, run the Python app from the repository root.

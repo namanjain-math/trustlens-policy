@@ -35,6 +35,16 @@ footer{font-size:13px;margin:30px auto;padding:18px 0;border-top:1px solid #d5df
 #results p{max-width:84ch}.chart{overflow:auto}
 @media(max-width:800px){.heading svg{display:none}.workspace{grid-template-columns:1fr}.heading{padding:26px 0}aside,.evidence,.hero,#results article{padding:20px}.brand{font-size:19px;gap:6px}.brand svg{width:28px}nav{gap:8px}nav button{font-size:13px}header{height:66px}#results img{min-width:710px}}
 @media(max-width:370px){header{flex-wrap:wrap;height:auto;padding-top:10px}nav{height:40px}}
+a{color:#066456;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #1777ad;outline-offset:4px}
+.sources{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 22px}
+.sources a{display:inline-flex;align-items:center;gap:8px;border-radius:9px;background:white;border:1px solid #c9d9d2;font-weight:600;font-size:14px;padding:9px 14px;text-decoration:none}
+.sources a:hover,.sources a:focus-visible{background:#e5f6ee;border-color:#0d8070}
+.sources a:last-child{background:#085f53;color:white;margin-left:auto}
+.sources a:last-child:hover{background:#10473f}
+.sources a:after{content:'';border-right:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg);height:6px;width:6px}
+.sources span{font-weight:650;margin-right:4px;font-size:14px}
+@media(max-width:650px){.sources span{width:100%}.sources a:last-child{margin:0}.sources a{padding:7px 10px}}
 </style>
 <header>
 <div class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><circle cx="17.5" cy="17.5" r="16" fill="#086959"/><path d="M10 18l5 5 10-11" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/><path d="M29 29l8 8" stroke="#086959" stroke-width="5" stroke-linecap="round"/></svg>TrustLens</div>
@@ -48,6 +58,12 @@ footer{font-size:13px;margin:30px auto;padding:18px 0;border-top:1px solid #d5df
 <g transform="rotate(-10 76 60)"><rect x="38" y="10" width="80" height="94" rx="6" fill="#e1e8dd" stroke="#73958c"/><text x="50" y="35" fill="#28584c" font-family="Georgia" font-size="18">2024</text><path stroke="#85a59b" stroke-width="3" d="M50 49h54m-54 11h42m-42 11h49m-49 11h28"/></g>
 <g transform="rotate(7 139 63)"><rect x="93" y="8" width="84" height="102" rx="6" fill="#fff" stroke="#73958c"/><text x="105" y="35" fill="#085b4e" font-family="Georgia" font-size="19">2026</text><path stroke="#9bbcb1" stroke-width="3" d="M105 48h60m-60 11h46m-46 11h55m-55 11h32"/><path stroke="#fac453" stroke-width="7" d="M105 70h48"/></g>
 <circle cx="166" cy="66" r="27" fill="#fff" fill-opacity=".45" stroke="#076b59" stroke-width="6"/><path d="M186 86l25 25" stroke="#076b59" stroke-width="11" stroke-linecap="round"/><path d="M151 66l10 9 19-21" fill="none" stroke="#076b59" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="sources" role="group" aria-label="Source documents and Python app">
+<span>Fictional source PDFs</span>
+<a href="policies/policy_2024.pdf" target="_blank" rel="noopener">2024 policy</a>
+<a href="policies/policy_2026.pdf" target="_blank" rel="noopener">2026 policy</a>
+<a id="open-app" href="https://github.com/namanjain-math/trustlens-policy#try-your-own-pdfs" target="_blank" rel="noopener">Run the upload app locally</a>
 </div>
 <div class="workspace">
 <aside>
@@ -69,7 +85,7 @@ footer{font-size:13px;margin:30px auto;padding:18px 0;border-top:1px solid #d5df
 <h3>Why check more than accuracy?</h3><p>Macro F1 gives each verdict equal weight. Normalised Rules led on this measure, even though it got one fewer case right. These small, fictional examples cannot establish accuracy on other policy families.</p></article>
 </section>
 </main>
-<footer><span>Precomputed Rules examples · <a href="https://github.com/namanjain-math/trustlens-policy" style="color:inherit">View source on GitHub</a></span><span>Two fictional editions · No uploads or saved history</span></footer>
+<footer><span>Precomputed Rules examples · <a href="https://github.com/namanjain-math/trustlens-policy" style="color:inherit">View source on GitHub</a></span><span>This walkthrough uses sample data only.</span></footer>
 <script>
 const claims=["Interns receive a monthly stipend of INR 20,000.", "Interns receive a monthly stipend of INR 25,000.", "The monthly stipend is INR 35,000.", "The internship lasts 6 months.", "Interns receive free accommodation.", "Interns receive a monthly stipend of INR 25,000."];
 const reports=[
@@ -372,11 +388,14 @@ function draw(){
  let html='<div class="hero" style="--ink:'+ink+';--bg:'+bg+'"><small>Provisional verdict · '+buttons('.dates')[d].textContent+'</small><h2>'+verdict+'</h2><p>'+(!editions.length?'The earliest policy starts on 1 January 2024. No edition applies yet.':reason)+'</p></div>';
  html+='<div class="evidence"><h3>'+claims[c]+'</h3>';
  for (const [idx,[file,day,quotes]] of editions.entries()){
-  html+='<div class="edition"><div class="row"><b>'+file+'</b><span class="source">'+(idx?'Earlier':'Active')+' from '+day+'</span></div>';
+  html+='<div class="edition"><div class="row"><b><a target="_blank" rel="noopener" href="policies/'+file+'">'+file+'</a></b><span class="source">'+(idx?'Earlier':'Active')+' from '+day+'</span></div>';
   if(!quotes.length)html+='<p>No comparable field in this edition.</p>';
   for (const [page,text,label] of quotes){
    const match=label==='entailment';
-   html+='<blockquote>“'+text.replace(/INR [\d,]+|six months/g,'<mark>$&</mark>')+'”</blockquote><div class="row"><span class="source">Page '+page+(page===3?' · Simulated conflict':'')+'</span><span class="pill '+(match?'':'conflict')+'">'+(match?'Supports':'Conflicts')+'</span></div>';
+   const citation=page===3
+     ? 'Simulated page 3 · Added for this test only. The PDF has two pages.'
+     : '<a href="policies/'+file+'#page='+page+'" target="_blank" rel="noopener">Open page '+page+'</a>';
+   html+='<blockquote>“'+text.replace(/INR [\d,]+|six months/g,'<mark>$&</mark>')+'”</blockquote><div class="row"><span class="source">'+citation+'</span><span class="pill '+(match?'':'conflict')+'">'+(match?'Supports':'Conflicts')+'</span></div>';
   }
   html+='</div>';
  }
